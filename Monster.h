@@ -1,24 +1,16 @@
 #pragma once
 #include "Actor.h"
-
-class IGold;
-class APlayer;
 class AMonster : public AActor
 {
 public:
-	AMonster();
-	~AMonster();
-	
-	void Die() override;
-	void Attack() override;
-	virtual int Move(int x, int y) override;
+	AMonster(int InX = 0, int InY = 0, char InMesh = 'M');
+	virtual ~AMonster();
 
-	virtual IGold DropGold(IGold gold);
+	virtual void BeginPlay() override;
 
-	IGold* Gold;
+	//override
+	virtual void Tick() override;
 
-	APlayer* Player;
-private:
-	int X, Y;
+	virtual void Render() override;
 };
 

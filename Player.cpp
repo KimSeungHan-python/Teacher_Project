@@ -1,39 +1,31 @@
 #include "Player.h"
-#include "Gold.h"
+#include "UEngine.h"
 #include <iostream>
 
-using namespace std;
-
-APlayer::APlayer()
-	:X(0), Y(0)
+APlayer::APlayer(int InX, int InY, char InMesh)
 {
-	TotalGold = new int;
+	X = InX;
+	Y = InY;
+	Mesh = InMesh;
 }
 
 APlayer::~APlayer()
 {
-	delete TotalGold;
 }
 
-void APlayer::Die()
+void APlayer::BeginPlay()
 {
-	cout << "Player Die" << endl;
+	__super::BeginPlay();
+
 }
 
-void APlayer::Attack()
+void APlayer::Tick()
 {
-	cout << "Player Attack" << endl;
+	__super::Tick();
 }
 
-int APlayer::Move(int x, int y)
+void APlayer::Render()
 {
-	X = x;
-	Y = y;
-	cout << "Player Move: " << X << " " << Y << endl;
-	return X, Y;
-}
-
-void APlayer::CollectGold(IGold Gold)
-{
-	*TotalGold += *(Gold.Price);
+	//AActor::Render();
+	__super::Render();
 }

@@ -1,58 +1,40 @@
 #include "Actor.h"
 #include <iostream>
+#include <Windows.h>
 
-using namespace std;
-
-AActor::AActor()
+AActor::AActor(int InX, int InY, char InMesh) : X(InX), Y(InY), Mesh(InMesh)
 {
-	X = 0;
-	Y = 0;
+    X = InX;
+    Y = InY;
+    Mesh = InMesh;
 }
 
 AActor::~AActor()
 {
+}
+
+void AActor::BeginPlay()
+{
 
 }
 
-int AActor::Move(int x, int y)
+void AActor::Tick()
 {
-	X = x;
-	Y = y;
-	cout << "Move: " << X << " " << Y;
-	return X, Y;
+
 }
 
-void AActor::Attack()
+void AActor::Render()
 {
-	cout << "Attack" << endl;
+    COORD Coordinate;
+    Coordinate.X = X;
+    Coordinate.Y = Y;
+    SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), Coordinate);
+
+    std::cout << Mesh;
 }
 
-void AActor::Die()
+void AActor::SetActorLocation(int NewX, int NewY)
 {
-	cout << "Die" << endl;
-}
-
-int AActor::GetX()
-{
-	return X;
-}
-
-void AActor::SetX(int InX)
-{
-	if (InX < 0)
-	{
-		return;
-	}
-
-	X = InX;
-}
-
-int AActor::GetY()
-{
-	return Y;
-}
-
-void AActor::SetY(int InY)
-{
-
+    X = NewX;
+    Y = NewY;
 }

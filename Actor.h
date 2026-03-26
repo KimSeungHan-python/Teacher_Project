@@ -3,28 +3,20 @@
 class AActor
 {
 public:
-	AActor();
-	~AActor();
-
-
-	virtual int Move(int x, int y);
-	virtual void Attack();
-	virtual void Die();
-
-private:
-
-	int X;
-	int Y;
-
-public:
-	int GetX();
-	void SetX(int InX);
-
-	int GetY();
-	void SetY(int InY);
+	AActor(int InX = 0, int InY = 0, char InMesh = ' ');
+	virtual ~AActor();
 
 	virtual void BeginPlay();
-	virtual void Tick();
-	virtual void Render();
-};
 
+	//override
+	virtual void Tick();
+
+	virtual void Render();
+
+	void SetActorLocation(int NewX, int NewY);
+
+protected:
+	int X;
+	int Y;
+	char Mesh;
+};

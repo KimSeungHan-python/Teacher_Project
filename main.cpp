@@ -1,77 +1,25 @@
-#include <iostream>
-#include "Engine.h"
-#include "Wolrd.h"
-#include "Player.h"
-#include "Slime.h"
-#include "Goblin.h"
-#include "WildBoar.h"
-#include "SpawnMonster.h"
-#include <vector>
-//#include "Actor.h"
+ï»¿#include <iostream>
+#include "UEngine.h"
+#include "World.h"
 
+#include "Actor.h"
+#include "Player.h"
 using namespace std;
 
 int main()
 {
-	vector<AActor*> Actors;
+	//AActor* Actor = new APlayer();
+	//Actor->Render();
 
+	UEngine* MyEngine = UEngine::GetInstance();
 
-	Actors.push_back(new MSlime());
-	Actors.push_back(new MWildBoar());
-	Actors.push_back(new MGoblin());
-	Actors.push_back(new APlayer());
+	//UEngine A;
 
+	MyEngine->GetWorld()->Load("level01.umap");//<-ì•¡í„°ë¥¼ ìƒì„±í•˜ëŠ” ê±´ ì—¬ê¸°ì„œ í•¨
 
-	Actors[0] = new MSlime();
-	Actors[1] = new MSlime();
-	Actors[2] = new MGoblin();
-	Actors[3] = new APlayer();
+	MyEngine->Run();//<-ì•¡í„° ë°°ì¹˜ë„ ì—¬ê¸°ì„œ í•˜ê²Œë¨.Render
 
-	//¸ðµç ¾×ÅÍ ÀÌµ¿
-	for (int i = 0; i < 4; i++)
-	{
-		Actors[i]->Move(1, 2);
-	}
+	delete MyEngine;
 
-	for (const auto& Actor: Actors)
-	{
-		Actor->Move(1, 2);
-	}
-	for (const auto& Actor : Actors)
-	{
-		delete Actor;
-	}
-
-	Actors.clear();
-	//OOP ÃÖÁ¾´Ü°è
-
-
-
-
-
-
-
-
-
-
-	//USpawnMonster* SpawnMonster = new USpawnMonster;
-
-	//SpawnMonster->Spawn();
-
-	//delete SpawnMonster;
-	
-	//UEngine* MyEngine = new UEngine();
-	//MyEngine->Run();
-	//delete MyEngine;
-
-	//APlayer* Player = new APlayer; // ÀÌ°Í¸¸ ÇÏ¸é memory leak(´©¼ö)
-
-	//delete Player;//ÀÌ°Í±îÁö ÇØÁà¾ßÇÔ
-	//Player = nullptr;
-
-	//AActor* MyActor = new AActor;
-
-	//// Ä¸½¶È­
-	//MyActor->GetX = 10;// ºÒ°¡´É X
-	//MyActor->SetX(10); // °¡´É
+	return 0;
 }

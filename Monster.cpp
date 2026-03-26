@@ -1,42 +1,28 @@
 #include "Monster.h"
-#include "Gold.h"
-#include "Player.h"
-#include <iostream>
 
-using namespace std;
-AMonster::AMonster()
+AMonster::AMonster(int InX, int InY, char InMesh)
 {
-	Gold = new IGold;
-	Player = new APlayer;
+	X = InX;
+	Y = InY;
+	Mesh = InMesh;
 }
 
 AMonster::~AMonster()
 {
-	delete Gold;
-	delete Player;
+
 }
 
-void AMonster::Die()
+void AMonster::BeginPlay()
 {
-	Player->CollectGold(*Gold);
-	cout << "Monster Die" << endl;
+
 }
 
-void AMonster::Attack()
+void AMonster::Tick()
 {
-	cout << "Monster Attack" << endl;
+
 }
 
-int AMonster::Move(int x, int y)
+void AMonster::Render()
 {
-	X = x;
-	Y = y;
-	cout << "Monseter Move: " << X << " " << Y << endl;
-	return X, Y;
-}
-
-IGold AMonster::DropGold(IGold gold)
-{
-	Gold = &gold;
-	return *Gold;
+	__super::Render();
 }
